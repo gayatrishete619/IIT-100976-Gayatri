@@ -1,18 +1,17 @@
-text = input("Enter the sentence: ")
 
-numOfCh = len(text)
+sentence = input("Enter a sentence: ")
+characters = len(sentence)
 
-character = text.split()
-numfOfWords = len(character)
+words = sentence.split()
+word_count = len(words)
 
 vowels = "aeiouAEIOU"
-numOfVowels = 0
+vowel_count = 0
 
-for ch in text:
+for ch in sentence:
     if ch in vowels:
-        numOfVowels+=1
+        vowel_count += 1
 
-print("Number of characters: ",numOfCh)
-print("Number of words:", numfOfWords)
-print("Number of Vowels: ",numOfVowels)
-
+print("Number of characters:", characters)
+print("Number of words:", word_count)
+print("Number of vowels:", vowel_count)

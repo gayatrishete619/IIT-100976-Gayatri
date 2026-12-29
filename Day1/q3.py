@@ -1,49 +1,51 @@
+
 import csv
 
-
 total_rows = 0
-total_price = 0
 above_500 = 0
+total_price = 0
 total_quantity = 0
-all_products = []
+
+products = []
 
 with open("Products.csv", "r") as file:
     reader = csv.DictReader(file)
 
     for row in reader:
-        all_products.append(row)
-        print(f"ID: {row['ProductID']} | Name: {row['ProductName']} |Category: {row['Category']} | Price: {'price'} | Qty: {'quantity' }")
+        products.append(row)
 
-        total_rows += 1 
+        print("Product:", row["Product"])
+        print("Category:", row["Category"])
+        print("Price:", row["Price"])
+        print("Quantity:", row["Quantity"])
+        print("--------------------")
 
-        price = float(row['Price'])
-        quantity = int(row['Quantity'])
+        total_rows += 1
+
+        price = float(row["Price"])
+        quantity = int(row["Quantity"])
 
         total_price += price
         total_quantity += quantity
 
+        if price > 500:
+            above_500 += 1
 
-        if price > 500: 
-            above_500 += 1; 
-print("\nTotal number of rows :",total_rows)
-print("product priced above 500:",above_500)
+print("Total number of rows:", total_rows)
+print("Products above 500:", above_500)
 
 if total_rows > 0:
-    avg_price = total_price / total_rows
-    print("Average price :",round(avg_price, 2))
+    average_price = total_price / total_rows
 else:
-    print("No products found")
+    average_price = 0
 
-search_cat = input("\n Enter the category to search :").strip().lower()
+print("Average price:", average_price)
+print("Total quantity in stock:", total_quantity)
 
-print("Products in category:", search_cat)
-found = False
-for row in all_products:
-    if row['Category'].strip().lower == search_cat:
-        print("-",row["ProductName"], "-Rs", row['Price'])
-        found= True
-if not found:
-    print("no produt found!")
-    
-print("Total quantity in stock: ", total_quantity)
+category = input("Enter category to search: ")
 
+print("Products in", category, "category:")
+
+for row in products:
+    if row["Category"].lower() == category.lower():
+        print(row["Product"])

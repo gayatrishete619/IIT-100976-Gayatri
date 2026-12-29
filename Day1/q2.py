@@ -1,17 +1,18 @@
-numbers = input("Enter the numbers: ")
-parts = numbers.split(" ")
-even = 0
-odd = 0
 
-for numb in parts:
-    num = int(numb)
-    
-    if num%2 == 0:
-        even += 1
+numbers = input("Enter numbers separated by comma: ")
+
+num_list = numbers.split(",")
+
+even_count = 0
+odd_count = 0
+
+for num in num_list:
+    n = int(num.strip())
+
+    if n % 2 == 0:
+        even_count += 1
     else:
-        odd += 1
+        odd_count += 1
 
-print("Even numbers: ", even)
-print("Odd numbers: ", odd)
-
-
+print("Even numbers:", even_count)
+print("Odd numbers:", odd_count)
